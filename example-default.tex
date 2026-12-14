@@ -1,5 +1,18 @@
 % Default title page, all positions/sizes left at their package defaults.
 \documentclass{article}
+
+% Fonts are the document's job; ku-titlepage uses whatever is set here.
+% Compile with LuaLaTeX (or XeLaTeX).
+\usepackage{fontspec}
+\setmainfont{XCharter}[
+  Extension = .otf, UprightFont = *-Roman, BoldFont = *-Bold,
+  ItalicFont = *-Italic, BoldItalicFont = *-BoldItalic]
+\setsansfont{texgyreheros}[
+  Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+  ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{XCharter-Math.otf}
+
 \usepackage[titlepage, science]{ku-titlepage}
 
 \begin{document}

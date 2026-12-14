@@ -1,6 +1,19 @@
 % Title page with an optional front page image (e.g. a key result or plot),
 % resized and repositioned relative to the defaults.
 \documentclass{article}
+
+% Fonts are the document's job; ku-titlepage uses whatever is set here.
+% Compile with LuaLaTeX (or XeLaTeX).
+\usepackage{fontspec}
+\setmainfont{XCharter}[
+  Extension = .otf, UprightFont = *-Roman, BoldFont = *-Bold,
+  ItalicFont = *-Italic, BoldItalicFont = *-BoldItalic]
+\setsansfont{texgyreheros}[
+  Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+  ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{XCharter-Math.otf}
+
 \usepackage[titlepage, science]{ku-titlepage}
 
 \frontpageimage{test-image.pdf}

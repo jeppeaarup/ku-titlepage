@@ -20,14 +20,47 @@ image sizing for every field on the page.
 - Sets its own page size directly and scopes `\maketitle` in a local group,
   so the title page isn't shifted by `\parskip`, `geometry`, or other page
   setup already in your document's preamble
+- Does not load or set any fonts: the title page uses your document's fonts,
+  and works with LuaLaTeX + `fontspec`/`unicode-math` as well as pdfLaTeX
 
 ## Requirements
 
 Requires the following packages, all commonly available in a standard LaTeX
 distribution (e.g. TeX Live, MiKTeX): `eso-pic`, `graphicx`, `ifthen`,
-`textpos`, `fontenc`, `tgpagella`, `tgheros`, `mathpazo`. Page size (A4) is
-set directly by the package, so it does not require or load `geometry`,
-and won't conflict with a `geometry` setup already in your preamble.
+`textpos`. Page size (A4) is set directly by the package, so it does not
+require or load `geometry`, and won't conflict with a `geometry` setup
+already in your preamble.
+
+The package works with LuaLaTeX, XeLaTeX and pdfLaTeX, and does not require
+any particular engine.
+
+## Fonts
+
+The package does **not** load or set any fonts or font encodings. The title
+page text is set with the generic switches `\sffamily`, `\bfseries` and
+`\fontsize`, so it uses whatever fonts your document sets up: the sans-serif
+font for the title block, and the main and monospaced fonts otherwise. Set
+your fonts in the preamble as usual. For example, with LuaLaTeX and
+`fontspec`:
+
+```latex
+% Compile with lualatex (or latexmk -lualatex)
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{XCharter}[
+  Extension = .otf, UprightFont = *-Roman, BoldFont = *-Bold,
+  ItalicFont = *-Italic, BoldItalicFont = *-BoldItalic]
+\setsansfont{texgyreheros}[
+  Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+  ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{XCharter-Math.otf}
+
+\usepackage[titlepage, science]{ku-titlepage}
+```
+
+Under pdfLaTeX, load your font packages (e.g. `fontenc`, `tgheros`) in the
+preamble instead; the title page will pick them up the same way.
 
 ## Installation
 
@@ -190,7 +223,9 @@ Letterhead-only page (no title block):
 
 ## Examples
 
-Full, ready-to-compile examples live at the repo root:
+Full, ready-to-compile examples live at the repo root. They set their fonts
+with `fontspec` (XCharter, TeX Gyre Heros, XCharter Math), so build them with
+LuaLaTeX, e.g. `latexmk -lualatex example-default.tex`:
 
 - [`example-default.tex`](example-default.tex) - a full title page with every
   position, font size, and faculty left at its package default.

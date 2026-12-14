@@ -58,7 +58,7 @@
 
 % Warn on any option that isn't recognized above
 \DeclareOption*{
-  \ClassWarning{ku-letterhead}{Unknown option '\CurrentOption'}
+  \PackageWarning{ku-titlepage}{Unknown option '\CurrentOption'}
 }
 
 % Fall back to science faculty if no faculty option is given
@@ -79,32 +79,35 @@
 \if@jura        \def\KUFACULTY{jura}    \fi
 \if@hum         \def\KUFACULTY{hum}     \fi
 
-% Packages this file depends on
+% Force A4: the logos and the textpos grid below are laid out for A4, and
+% classes such as article default to US letter. No engine-specific page
+% size primitives are needed (LuaTeX's \pagewidth, pdfTeX's \pdfpagewidth):
+% the graphics driver loaded by graphicx copies \paperwidth/\paperheight
+% into the PDF page size at \begin{document}, under every engine.
 \setlength{\paperwidth}{210mm}
 \setlength{\paperheight}{297mm}
-\ifdefined\pdfpagewidth \pdfpagewidth=\paperwidth \fi
-\ifdefined\pdfpageheight \pdfpageheight=\paperheight \fi
+
+% Packages this file depends on
 \RequirePackage{eso-pic}
 \RequirePackage{graphicx}
 \RequirePackage{ifthen}
 
-% Fonts, matching the KU thesis template: Pagella body, Heros sans headings
-\RequirePackage[T1]{fontenc}
-\RequirePackage{tgpagella}
-\RequirePackage{tgheros}
-\RequirePackage[sc]{mathpazo}
+% Fonts: none are loaded or set here. The title page uses only generic
+% switches (\sffamily, \bfseries, \fontsize), so it follows whatever fonts
+% and encoding the document sets up (e.g. fontspec under LuaLaTeX).
 
 % Absolute-position grid, one unit per mm on an A4 page
 \RequirePackage[absolute]{textpos}
 \TPGrid{210}{297}
 
 % Placeholder text shown if a field is never set
-\def\ASSIGNMENT{Use \texttt{$\backslash$assignment$\lbrace \ldots \rbrace$}}
-\def\AUTHOR{Use \texttt{$\backslash$author$\lbrace \ldots \rbrace$}}
-\def\TITLE{Use \texttt{$\backslash$title$\lbrace \ldots \rbrace$}}
-\def\SUBTITLE{Use \texttt{$\backslash$subtitle$\lbrace \ldots \rbrace$}}
-\def\SUPERVISOR{Use \texttt{$\backslash$supervisor$\lbrace \ldots \rbrace$}}
-\def\DATE{Use \texttt{$\backslash$date$\lbrace \ldots \rbrace$}}
+% (text-mode symbols only, so no math font is pulled into the text)
+\def\ASSIGNMENT{Use \texttt{\textbackslash assignment\{\ldots\}}}
+\def\AUTHOR{Use \texttt{\textbackslash author\{\ldots\}}}
+\def\TITLE{Use \texttt{\textbackslash title\{\ldots\}}}
+\def\SUBTITLE{Use \texttt{\textbackslash subtitle\{\ldots\}}}
+\def\SUPERVISOR{Use \texttt{\textbackslash supervisor\{\ldots\}}}
+\def\DATE{Use \texttt{\textbackslash date\{\ldots\}}}
 \def\FRONTPAGEIMAGE{}
 
 % Override the kernel's \author/\title/\date to store into our own fields

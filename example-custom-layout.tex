@@ -1,6 +1,19 @@
 % Custom positions and font sizes, e.g. for a long title that needs more
 % room, or a different overall layout than the default.
 \documentclass{article}
+
+% Fonts are the document's job; ku-titlepage uses whatever is set here.
+% Compile with LuaLaTeX (or XeLaTeX).
+\usepackage{fontspec}
+\setmainfont{XCharter}[
+  Extension = .otf, UprightFont = *-Roman, BoldFont = *-Bold,
+  ItalicFont = *-Italic, BoldItalicFont = *-BoldItalic]
+\setsansfont{texgyreheros}[
+  Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+  ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{XCharter-Math.otf}
+
 \usepackage[titlepage, samf]{ku-titlepage}
 
 % Move the title block up and enlarge it
